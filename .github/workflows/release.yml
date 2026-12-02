@@ -1,0 +1,32 @@
+name: Release installers
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  msi:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build 64-bit and 32-bit MSI
+        shell: pwsh
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          $version = $env:TAG.TrimStart('v')
+          ./tools/build_release.ps1 -Version $version -Manufacturer $env:OWNER
+
+      - name: Attach installers to the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          $files = Get-ChildItem dist/*.msi | ForEach-Object { $_.FullName }
+          gh release upload $env:TAG @files --clobber

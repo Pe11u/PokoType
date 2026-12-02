@@ -1,0 +1,6 @@
+build/
+build32/
+dist/
+out/
+.vs/
+CMakeUserPresets.json

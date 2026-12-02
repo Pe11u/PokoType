@@ -1,0 +1,40 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="PokoType"
+           Manufacturer="$(var.Manufacturer)"
+           Version="$(var.Version)"
+           UpgradeCode="6B1F3C52-8D0A-4E27-9B41-2F7A5C0E91D3"
+           Scope="perMachine"
+           Language="1033">
+    <SummaryInformation Description="PokoType $(var.Version)" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of PokoType is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="PokoIcon" SourceFile="$(var.Root)\res\poko.ico" />
+    <Property Id="ARPPRODUCTICON" Value="PokoIcon" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="INSTALLFOLDER" Name="PokoType" />
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <Feature Id="Main" Title="PokoType">
+      <Component Id="PokoExe" Directory="INSTALLFOLDER">
+        <File Id="PokoExe" Source="$(var.ExePath)" KeyPath="yes">
+          <Shortcut Id="StartMenuShortcut"
+                    Name="PokoType"
+                    Directory="ProgramMenuFolder"
+                    WorkingDirectory="INSTALLFOLDER"
+                    Icon="PokoIcon"
+                    Advertise="yes" />
+        </File>
+      </Component>
+      <Component Id="License" Directory="INSTALLFOLDER">
+        <File Id="License" Source="$(var.Root)\LICENSE" Name="LICENSE.txt" KeyPath="yes" />
+      </Component>
+      <Component Id="Notices" Directory="INSTALLFOLDER">
+        <File Id="Notices" Source="$(var.Root)\THIRD-PARTY-NOTICES.md" KeyPath="yes" />
+      </Component>
+    </Feature>
+  </Package>
+</Wix>
